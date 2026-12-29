@@ -33,3 +33,25 @@ int main() {
 > ```cpp
 > using namespace std;
 > ```
+
+## DAY 2 - 29 December 2026: Variables storing / Storing numbers
+
+### 2. `int` & `auto`  
+`int` is used for whole numbers 
+```cpp 
+int age == 30;
+int temperature = -5
+```
+- Multiple variables of the same type can be declared in one line
+```cpp
+int a, b, c;
+// Alternative initialization styles:
+int score{0};  //brace initialization 
+int num(0);  // constructor initialization 
+```
+- We can use `auto` to let the compiler deduce the type automatically
+```cpp 
+auto score = 10; // deduced as int
+auto price = 9.99 //deduced as double
+
+- Decimal numbers are initialized with `float` and `double` 
