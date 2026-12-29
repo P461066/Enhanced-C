@@ -33,9 +33,9 @@ int main() {
 > ```cpp
 > using namespace std;
 > ```
-
+````
 ## DAY 2 - 29 December 2026: Variables storing / Storing numbers
-
+``````
 ### 2. `int` & `auto`  
 `int` is used for whole numbers 
 ```cpp 
