@@ -53,5 +53,20 @@ int num(0);  // constructor initialization
 ```cpp 
 auto score = 10; // deduced as int
 auto price = 9.99 //deduced as double
+```
 
-- Decimal numbers are initialized with `float` and `double` 
+- Decimal numbers are initialized with `float` and `double`
+- `float` stores decimal numbers withe single precision (typically 7 decimal digits)
+```cpp 
+float price = 99.99f;
+```
+- The `f` suffix explicitly tells the the compiler to treat the number as a float.
+- `double` stores decimal numbers with double precision (typically 15-17 decimal digits)
+```cpp
+float f = 3.14159265359;
+double d = 3.14159265359;
+
+count << f << endl; // Prints: 3.14159 (6 significant digits by default)
+count << d << endl; // Prints: 3.14159 
+count << setprecision(12) << d << endl; // Prints :3.14159265359
+```
