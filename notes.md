@@ -87,14 +87,14 @@ char c1 = 'h';
 #include <string> 
 ```
 - Handle the namespace in one of the ways
-- Method 1 - Using name space
+### - Method 1 - Using name space
 ```cpp
 #include <string>
 using namespace std;
 
 string s1 = "Hello";
 ```
-- Method 2 - Using std:: prefix
+### - Method 2 - Using std:: prefix
 ```cpp 
 #include <string> 
 
@@ -110,3 +110,28 @@ bool variable_true = true;
 bool variable_false = false;
 ```
 - When printing boolean values with count,`true` displays as `1` and `false` displays as `0`
+### 4. Constant 
+- A constant cannot be changed after initialization. Use `const` followed by the type:
+```cpp 
+const int MAX_VALUE = 100;
+const double PI = 3.14159;
+
+```
+- By convention, constant are named in ALL_CAPS.Attempting to modify a constant causes an error:
+``` MAX_VALUE = 200; // Error - cannot change constant value```
+
+In C++, variables have fixed types and can only hold values of that specific type:
+```cpp
+int age = 25; // Can only hold whole numbers 
+string str = "abc" // Can only hold text
+``` 
+- Type mismatches cause errors 
+```cpp 
+age = "defg" // Error: can't put text in an in variable\
+string s = 26; // Error: can't initialize a string with a number
+```
+- Valid reassignments must match the original type:
+```cpp 
+age = 26; // Okay: assigning a new integer 
+str = "Jane"; // Okay: assigning a new text string
+```
