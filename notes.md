@@ -34,9 +34,9 @@ int main() {
 > using namespace std;
 > ```
 ---
-## DAY 2 - 29 December 2026: Variables storing / Storing numbers
+## DAY 2 - 29 December 2026: Fundamental Data Types and Variable Initialization
 
-### 2. `int` & `auto`  
+### 2. Integer, Floating-Point, and Auto Type Inference 
 `int` is used for whole numbers 
 ```cpp 
 int age == 30;
