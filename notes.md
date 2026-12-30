@@ -5,133 +5,204 @@
 
 ---
 
-## DAY 1 — 28 December 2026: Input/Output & Program Structure
+## DAY 1 — 28 December 2026: Input/Output and Program Structure
 
-### 1. `#include <iostream>` & Headers
-`#include <iostream>` adds a header file to your program. A header file declares functions and objects that your program can use—`iostream` provides `std::cout`, which prints text to the terminal.
+### 1. Headers and the `iostream` Library
 
-- `main` is a function: a named block of code where the program starts running.
-- `int` before `main()` means the function promises to return a whole number (a status code).
-- `return 0;` fulfills that contract with a "no errors" signal.
-- `std::` means `cout` comes from the C++ standard library (`std` namespace).
-- A statement is one instruction and **must** end with a semicolon (`;`). Without it, you get a compilation error and the program will not run.
+`#include <iostream>` adds declarations from the C++ standard library to your program. The `iostream` header provides standard input and output objects such as `std::cout`.
+
+- `main()` is the function where program execution begins.
+- `int` before `main()` specifies that the function returns an integer status code.
+- `return 0;` indicates that the program completed without errors.
+- `std::` specifies the C++ standard namespace.
+- Statements end with a semicolon (`;`).
 
 ```cpp
 #include <iostream>
 
-// The program starts here
 int main() {
-    // Prints Hello C++!
     std::cout << "Hello C++!";
-
-    // The program ends without errors
     return 0;
 }
 ```
 
-> **Tip:** Some programs write only `cout` instead of `std::cout`. That works when you add `using namespace std;` near the top of the file:
-> ```cpp
-> using namespace std;
-> ```
----
-## DAY 2 - 29 December 2026: Fundamental Data Types and Variable Initialization
+> **Tip:** Using `using namespace std;` allows unqualified names such as `cout`, but `std::cout` is generally more explicit and avoids name conflicts.
 
-### 2. Integer, Floating-Point, and Auto Type Inference 
-`int` is used for whole numbers 
-```cpp 
-int age == 30;
-int temperature = -5
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hello C++!";
+    return 0;
+}
 ```
-- Multiple variables of the same type can be declared in one line
+
+---
+
+## DAY 2 — 29 December 2026: Numeric Types and Variable Initialization
+
+### 2. Integer and Floating-Point Types
+
+An `int` stores a whole number.
+
+```cpp
+int age = 30;
+int temperature = -5;
+```
+
+Multiple variables of the same type can be declared together.
+
 ```cpp
 int a, b, c;
-// Alternative initialization styles:
-int score{0};  //brace initialization 
-int num(0);  // constructor initialization 
-```
-- We can use `auto` to let the compiler deduce the type automatically
-```cpp 
-auto score = 10; // deduced as int
-auto price = 9.99 //deduced as double
 ```
 
-- Decimal numbers are initialized with `float` and `double`
-- `float` stores decimal numbers withe single precision (typically 7 decimal digits)
-```cpp 
-float price = 99.99f;
-```
-- The `f` suffix explicitly tells the the compiler to treat the number as a float.
-- `double` stores decimal numbers with double precision (typically 15-17 decimal digits)
+C++ supports several initialization styles:
+
 ```cpp
-float f = 3.14159265359;
-double d = 3.14159265359;
+int score = 0;      // Copy initialization
+int score{0};       // Braced initialization
+int score(0);       // Constructor initialization
+```
 
-count << f << endl; // Prints: 3.14159 (6 significant digits by default)
-count << d << endl; // Prints: 3.14159 
-count << setprecision(12) << d << endl; // Prints :3.14159265359
+Braced initialization is recommended because it helps prevent narrowing conversions.
+
+### 3. Floating-Point Types
+
+Use `float` or `double` to store decimal numbers:
+
+- `float` provides single precision, typically about 7 significant digits.
+- `double` provides double precision, typically about 15–17 significant digits.
+
+```cpp
+float price = 99.99f;
+double pi = 3.141592653589793;
+```
+
+The `f` suffix makes `99.99` a `float` literal. Without it, a decimal literal is a `double`.
+
+To control printed precision, include `<iomanip>`:
+
+```cpp
+#include <iomanip>
+#include <iostream>
+
+int main() {
+    float f = 3.14159265359f;
+    double d = 3.14159265359;
+
+    std::cout << f << '\n';                          // 3.14159
+    std::cout << std::setprecision(12) << d << '\n'; // 3.14159265359
+}
+```
+
+### 4. Type Deduction with `auto`
+
+The `auto` keyword lets the compiler deduce a variable's type from its initializer.
+
+```cpp
+auto score = 10;       // int
+auto price = 9.99;     // double
+auto temperature = -5; // int
+```
+
+Once deduced, the variable has a fixed type.
+
+### 5. Constants
+
+A `const` variable cannot be changed after initialization. Constants are conventionally named using uppercase letters and underscores.
+
+```cpp
+const int MAX_VALUE = 100;
+const double PI = 3.141592653589793;
+
+// MAX_VALUE = 200; // Error: a const variable cannot be modified.
 ```
 
 ---
-## DAY 3 - 30 December 2026: Character, String, and Boolean Data Types
 
-### 3. Character and String Types
-`char` is a single character
-`string` is a sequence of characters 
-- A char is a single character data type that stores one character (letter, digit, symbols, etc.)
-- To declare a char variable,use single quotation marks:
+## DAY 3 — 30 December 2026: Character, String, Boolean, and Type Safety
+
+### 6. Character Types
+
+The `char` type stores a single character:
+
 ```cpp
-char c1 = 'h';
+char initial = 'J';
+char digit = '7';
+char symbol = '@';
 ```
-- To use a string in c++ we include the string header
-```cpp 
-#include <string> 
+
+Character literals use single quotation marks. Character values are case-sensitive.
+
+### 7. String Types
+
+The `std::string` type stores a sequence of characters. Include the `<string>` header before using it.
+
+```cpp
+#include <string>
+
+std::string name = "Jane";
+std::string greeting = "Hello";
 ```
-- Handle the namespace in one of the ways
-### - Method 1 - Using name space
+
+Alternatively, `using namespace std;` allows the shorter `string` name:
+
 ```cpp
 #include <string>
 using namespace std;
 
-string s1 = "Hello";
+string name = "Jane";
 ```
-### - Method 2 - Using std:: prefix
-```cpp 
-#include <string> 
 
-std::string s1 = "Hello";
-```
-- String use double quotation  marks and are case sensitive
+String literals use double quotation marks, and strings are case-sensitive:
 
-### 4. Boolean
-- A boolean type has only 2 possible values: `true` or `false`
-- To declare a boolean variable, use the keyword bool:
 ```cpp
-bool variable_true = true;
-bool variable_false = false;
+string first = "Hello";
+string second = "hello";
+// "Hello" and "hello" are different strings.
 ```
-- When printing boolean values with count,`true` displays as `1` and `false` displays as `0`
-### 4. Constant 
-- A constant cannot be changed after initialization. Use `const` followed by the type:
-```cpp 
-const int MAX_VALUE = 100;
-const double PI = 3.14159;
 
-```
-- By convention, constant are named in ALL_CAPS.Attempting to modify a constant causes an error:
-``` MAX_VALUE = 200; // Error - cannot change constant value```
+### 8. Boolean Types
 
-In C++, variables have fixed types and can only hold values of that specific type:
+The `bool` type stores either `true` or `false`.
+
 ```cpp
-int age = 25; // Can only hold whole numbers 
-string str = "abc" // Can only hold text
-``` 
-- Type mismatches cause errors 
-```cpp 
-age = "defg" // Error: can't put text in an in variable\
-string s = 26; // Error: can't initialize a string with a number
+bool is_logged_in = true;
+bool has_access = false;
 ```
-- Valid reassignments must match the original type:
-```cpp 
-age = 26; // Okay: assigning a new integer 
-str = "Jane"; // Okay: assigning a new text string
+
+By default, `std::cout` displays booleans as `1` for `true` and `0` for `false`.
+
+```cpp
+#include <iostream>
+
+int main() {
+    bool is_active = true;
+
+    std::cout << is_active << '\n'; // 1
+}
+```
+
+Use `std::boolalpha` to print the words `true` and `false`:
+
+```cpp
+std::cout << std::boolalpha << is_active << '\n'; // true
+```
+
+### 9. Type Safety and Variable Reassignment
+
+C++ variables have fixed types. Valid reassignment must match the variable's declared type:
+
+```cpp
+#include <string>
+
+int age = 25;
+std::string name = "Alex";
+
+age = 26;           // Valid
+name = "Jane";      // Valid
+
+// age = "Twenty";  // Error: cannot assign text to an int.
+// name = 26;       // Error: cannot assign a number to a string.
 ```
