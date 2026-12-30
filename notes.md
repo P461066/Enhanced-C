@@ -72,9 +72,9 @@ count << setprecision(12) << d << endl; // Prints :3.14159265359
 ```
 
 ---
-## DAY 3 - 30 December 2026: Char and string 
+## DAY 3 - 30 December 2026: Character, String, and Boolean Data Types
 
-### 3. chat and string storing
+### 3. Character and String Types
 `char` is a single character
 `string` is a sequence of characters 
 - To use a string in c++ we include the string header
