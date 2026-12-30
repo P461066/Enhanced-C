@@ -34,9 +34,9 @@ int main() {
 > using namespace std;
 > ```
 ---
-## DAY 2 - 29 December 2026: Variables storing / Storing numbers
+## DAY 2 — 29 December 2026: Fundamental Data Types and Variable Initialization
 
-### 2. `int` & `auto`  
+### 2. Integer and Floating-Point Types
 `int` is used for whole numbers 
 ```cpp 
 int age == 30;
@@ -72,9 +72,9 @@ count << setprecision(12) << d << endl; // Prints :3.14159265359
 ```
 
 ---
-## DAY 3 - 30 December 2026: Char and string 
+## DAY 3 — 30 December 2026: Character, String, and Boolean Types
 
-### 3. chat and string storing
+### 3. Character and String Types
 `char` is a single character
 `string` is a sequence of characters 
 - To use a string in c++ we include the string header
@@ -97,7 +97,7 @@ std::string s1 = "Hello";
 ```
 - String use double quotation  marks and are case sensitive
 
-### 4. Boolean
+### 4. Boolean Type
 - A boolean type has only 2 possible values: `true` or `false`
 - To declare a boolean variable, use the keyword bool:
 ```cpp
