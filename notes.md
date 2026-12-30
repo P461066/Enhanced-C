@@ -77,6 +77,11 @@ count << setprecision(12) << d << endl; // Prints :3.14159265359
 ### 3. Character and String Types
 `char` is a single character
 `string` is a sequence of characters 
+- A char is a single character data type that stores one character (letter, digit, symbols, etc.)
+- To declare a char variable,use single quotation marks:
+```cpp
+char c1 = 'h';
+```
 - To use a string in c++ we include the string header
 ```cpp 
 #include <string> 
