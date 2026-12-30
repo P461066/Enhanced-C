@@ -70,3 +70,38 @@ count << f << endl; // Prints: 3.14159 (6 significant digits by default)
 count << d << endl; // Prints: 3.14159 
 count << setprecision(12) << d << endl; // Prints :3.14159265359
 ```
+
+---
+## DAY 3 - 30 December 2026: Char and string 
+
+### 3. chat and string storing
+`char` is a single character
+`string` is a sequence of characters 
+- To use a string in c++ we include the string header
+```cpp 
+#include <string> 
+```
+- Handle the namespace in one of the ways
+- Method 1 - Using name space
+```cpp
+#include <string>
+using namespace std;
+
+string s1 = "Hello";
+```
+- Method 2 - Using std:: prefix
+```cpp 
+#include <string> 
+
+std::string s1 = "Hello";
+```
+- String use double quotation  marks and are case sensitive
+
+### 4. Boolean
+- A boolean type has only 2 possible values: `true` or `false`
+- To declare a boolean variable, use the keyword bool:
+```cpp
+bool variable_true = true;
+bool variable_false = false;
+```
+- When printing boolean values with count,`true` displays as `1` and `false` displays as `0`
