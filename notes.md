@@ -5,17 +5,17 @@
 
 ---
 
-## DAY 1 — 28 December 2026: Input/Output and Program Structure
+## DAY 1 — 28 December 2026: Input, Output, and Program Structure
 
 ### 1. Headers and the `iostream` Library
 
-`#include <iostream>` adds declarations from the C++ standard library to your program. The `iostream` header provides standard input and output objects such as `std::cout`.
+`#include <iostream>` adds declarations from the C++ standard library to a program. The `iostream` header provides standard input and output objects, including `std::cout`.
 
 - `main()` is the function where program execution begins.
 - `int` before `main()` specifies that the function returns an integer status code.
-- `return 0;` indicates that the program completed without errors.
+- `return 0;` indicates successful program completion.
 - `std::` specifies the C++ standard namespace.
-- Statements end with a semicolon (`;`).
+- Every C++ statement ends with a semicolon (`;`).
 
 ```cpp
 #include <iostream>
@@ -26,7 +26,7 @@ int main() {
 }
 ```
 
-> **Tip:** Using `using namespace std;` allows unqualified names such as `cout`, but `std::cout` is generally more explicit and avoids name conflicts.
+Using `using namespace std;` allows names such as `cout` to be used without the `std::` prefix. Qualifying names explicitly is more clear in larger programs.
 
 ```cpp
 #include <iostream>
@@ -40,7 +40,7 @@ int main() {
 
 ---
 
-## DAY 2 — 29 December 2026: Numeric Types and Variable Initialization
+## DAY 2 — 29 December 2026: Numeric Variables and Constants
 
 ### 2. Integer and Floating-Point Types
 
@@ -57,7 +57,7 @@ Multiple variables of the same type can be declared together.
 int a, b, c;
 ```
 
-C++ supports several initialization styles:
+C++ provides several initialization styles:
 
 ```cpp
 int score = 0;      // Copy initialization
@@ -65,23 +65,16 @@ int score{0};       // Braced initialization
 int score(0);       // Constructor initialization
 ```
 
-Braced initialization is recommended because it helps prevent narrowing conversions.
-
-### 3. Floating-Point Types
-
-Use `float` or `double` to store decimal numbers:
-
-- `float` provides single precision, typically about 7 significant digits.
-- `double` provides double precision, typically about 15–17 significant digits.
+A `float` stores a decimal number with single precision, typically about 7 significant digits. A `double` provides double precision, typically about 15–17 significant digits.
 
 ```cpp
 float price = 99.99f;
 double pi = 3.141592653589793;
 ```
 
-The `f` suffix makes `99.99` a `float` literal. Without it, a decimal literal is a `double`.
+The `f` suffix makes `99.99` a `float` literal. Without the suffix, a decimal literal has type `double`.
 
-To control printed precision, include `<iomanip>`:
+To control decimal precision when printing, include `<iomanip>`:
 
 ```cpp
 #include <iomanip>
@@ -91,14 +84,14 @@ int main() {
     float f = 3.14159265359f;
     double d = 3.14159265359;
 
-    std::cout << f << '\n';                          // 3.14159
-    std::cout << std::setprecision(12) << d << '\n'; // 3.14159265359
+    std::cout << f << '\n';
+    std::cout << std::setprecision(12) << d << '\n';
 }
 ```
 
-### 4. Type Deduction with `auto`
+### 3. Type Deduction with `auto`
 
-The `auto` keyword lets the compiler deduce a variable's type from its initializer.
+The `auto` keyword instructs the compiler to deduce a variable's type from its initializer.
 
 ```cpp
 auto score = 10;       // int
@@ -106,9 +99,9 @@ auto price = 9.99;     // double
 auto temperature = -5; // int
 ```
 
-Once deduced, the variable has a fixed type.
+Once the compiler deduces the type, the variable has a fixed type.
 
-### 5. Constants
+### 4. Constants
 
 A `const` variable cannot be changed after initialization. Constants are conventionally named using uppercase letters and underscores.
 
@@ -121,11 +114,11 @@ const double PI = 3.141592653589793;
 
 ---
 
-## DAY 3 — 30 December 2026: Character, String, Boolean, and Type Safety
+## DAY 3 — 30 December 2026: Text, Boolean, and Fixed-Type Variables
 
-### 6. Character Types
+### 5. Character Types
 
-The `char` type stores a single character:
+The `char` type stores a single character. Character literals use single quotation marks.
 
 ```cpp
 char initial = 'J';
@@ -133,9 +126,9 @@ char digit = '7';
 char symbol = '@';
 ```
 
-Character literals use single quotation marks. Character values are case-sensitive.
+Character values are case-sensitive.
 
-### 7. String Types
+### 6. String Types
 
 The `std::string` type stores a sequence of characters. Include the `<string>` header before using it.
 
@@ -146,7 +139,7 @@ std::string name = "Jane";
 std::string greeting = "Hello";
 ```
 
-Alternatively, `using namespace std;` allows the shorter `string` name:
+Using `using namespace std;` allows the shorter `string` name:
 
 ```cpp
 #include <string>
@@ -155,15 +148,15 @@ using namespace std;
 string name = "Jane";
 ```
 
-String literals use double quotation marks, and strings are case-sensitive:
+String literals use double quotation marks, and their contents are case-sensitive:
 
 ```cpp
-string first = "Hello";
-string second = "hello";
+std::string first = "Hello";
+std::string second = "hello";
 // "Hello" and "hello" are different strings.
 ```
 
-### 8. Boolean Types
+### 7. Boolean Types
 
 The `bool` type stores either `true` or `false`.
 
@@ -172,7 +165,7 @@ bool is_logged_in = true;
 bool has_access = false;
 ```
 
-By default, `std::cout` displays booleans as `1` for `true` and `0` for `false`.
+By default, `std::cout` displays `true` as `1` and `false` as `0`.
 
 ```cpp
 #include <iostream>
@@ -187,10 +180,16 @@ int main() {
 Use `std::boolalpha` to print the words `true` and `false`:
 
 ```cpp
-std::cout << std::boolalpha << is_active << '\n'; // true
+#include <iostream>
+
+int main() {
+    bool is_active = true;
+
+    std::cout << std::boolalpha << is_active << '\n'; // true
+}
 ```
 
-### 9. Type Safety and Variable Reassignment
+### 8. Fixed Types and Variable Reassignment
 
 C++ variables have fixed types. Valid reassignment must match the variable's declared type:
 
@@ -200,91 +199,116 @@ C++ variables have fixed types. Valid reassignment must match the variable's dec
 int age = 25;
 std::string name = "Alex";
 
-age = 26;           // Valid
-name = "Jane";      // Valid
+age = 26;          // Valid: another integer
+name = "Jane";     // Valid: another string
 
-// age = "Twenty";  // Error: cannot assign text to an int.
-// name = 26;       // Error: cannot assign a number to a string.
+// age = "Twenty"; // Error: cannot assign text to an int.
+// name = 26;      // Error: cannot assign a number to a string.
 ```
+
 ---
 
-## DAY 4 - 31 December 2026: Naming rules, Casting, Convert numbers to strings,
+## DAY 4 — 31 December 2026: Identifier Naming, Casting, and Conversions
 
-### 10. Naming rules
+### 9. Identifier Naming Rules
 
-C++ rules can 
-- Name can contain letters, digits and underscores
-- Name must begin with letter or underscore
-- Name are case-sensitive (`myVar` != `myvar`)
-- Name cannot be C++ keywords (e.g, `int`, `float`)
+An identifier can contain letters, digits, and underscores.
 
-Common naming conventions:
-- camelCase: variables and functions: `totalAmount`
-- PascalCase: class names: `MyClass`
-- snake_case: file names / other languages: `total_amount`
-- SCREAMING_SNAKE_CASE: constants and macros: `MAX_SIZE`
-- Be descriptive, avoid short or unclear names (prefer `numberOfStudents` over `n`)
-- Single-letter names only acceptable for simple counters(`i`, `j`, `k`)
+- It must begin with a letter or underscore, not a digit.
+- It is case-sensitive: `myVar` and `myvar` are different identifiers.
+- It cannot be a C++ keyword, such as `int`, `float`, or `double`.
+
+Common naming conventions include:
+
+- `camelCase` for variables and functions: `totalAmount`
+- `PascalCase` for class names: `MyClass`
+- `snake_case` for file names or in codebases that use it: `total_amount`
+- `SCREAMING_SNAKE_CASE` for constants and macros: `MAX_SIZE`
+
+Use descriptive names and reserve short names for simple loop counters.
 
 ```cpp
-int age = 23; // good 
-double totalPrice = 150.99; // camelCase
-const int MAX_STUDENTS = 100; // SCREAMING_SNAKE_CASE
+int age = 23;
+double totalPrice = 150.99;
+const int MAX_STUDENTS = 100;
 
-int a = 30; // bad: unclear 
-double TOTAL_PRICE // bad: uppercase for a non-constant 
+int a = 30;                  // Valid, but unclear outside a small loop
+double total_price = 10.5;   // Valid; the style depends on project conventions
 ```
 
-### 11. Casting
+### 10. Implicit and Explicit Casting
 
-Type casting converts values from one data type to another 
-implicit (automatic) casting: happens automatically:
+Casting converts a value from one data type to another.
+
+#### Implicit Casting
+
+An implicit conversion happens automatically when C++ can safely apply the conversion.
 
 ```cpp
 int number = 23;
-double decimal = number; // automatically becomes 5.0
-
-int x = 84;
-double results = x / 2.0; // results is 3.4 (int/int discards decimal)
+double decimal = number; // 23 is converted to 23.0
 ```
 
-The type of variable on the left does not change the division.
-`double half == 7 / 2;` divides two `int` values first,gets `3` and then stores `3.0`
+Arithmetic follows the types involved. In the following example, `84` and `2` are integers, so `/` performs integer division before the result is assigned:
 
-Explicit (manual) casting: C-style and modern `static_cast`
+```cpp
+int x = 84;
+int integerResult = x / 2; // 42
+
+double decimalResult = x / 2.0; // 42.0
+```
+
+To avoid accidental integer division, ensure that at least one operand is floating-point.
+
+#### Explicit Casting
+
+Explicit casting makes a conversion intentional. Modern C++ prefers `static_cast` over C-style casts.
 
 ```cpp
 double price = 19.99;
 
-int a = (int) price;  //  C-style: becomes 19
-int b = static_cast<int>(price); // modern c++ preferred: becomes 19
-```
-> *Note*: Casting a `double` to `int` truncates (drops) the decimal part.
-> `static_cast<>()`  is preferred in modern C++ for clarity and compiler safety
-
-### 12. Converting numbers to strings 
-
-Convert number to strings using `std:to_string()` :
-```cpp 
-int number 789;
-string text = to_string(number); // becomes "789"
+int a = (int)price;             // C-style cast: 19
+int b = static_cast<int>(price); // Modern C++: 19
 ```
 
-Converting doubles shows 6 decimal places by default:
+Casting a decimal value to an integer truncates the decimal portion.
+
+### 11. Converting Numbers and Strings
+
+Use `std::to_string()` to convert a numeric value to a `std::string`. Include `<string>`.
+
 ```cpp
+#include <string>
+
+int number = 789;
+std::string text = std::to_string(number); // "789"
+```
+
+A `double` is formatted with six decimal places by default:
+
+```cpp
+#include <string>
+
 double n = 73.2;
-string text = to_string(n); // becomes "73.200000"
+std::string text = std::to_string(n); // "73.200000"
 ```
 
-Convert string to integers using `stoi()`
+Use `std::stoi()` to convert a string to an integer:
+
 ```cpp
-string numberText = "123";
-int number = stoi(numberText); // becomes 123
+#include <string>
+
+std::string numberText = "123";
+int number = std::stoi(numberText); // 123
 ```
 
-Convert string to double using `stod()`:
+Use `std::stod()` to convert a string to a double:
+
 ```cpp
-string decimalText = "45.67";
-double decimal = stod(decimalText); // becomes 45.67
+#include <string>
+
+std::string decimalText = "45.67";
+double decimal = std::stod(decimalText); // 45.67
 ```
-> Note: converting invalid string to numbers will throw an error.
+
+If a conversion cannot complete, `std::stoi()` or `std::stod()` throws an exception. A successful conversion of `"123abc"` may also stop before invalid trailing characters, so input should be validated when strict parsing is required.
