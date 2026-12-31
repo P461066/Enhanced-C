@@ -208,7 +208,7 @@ name = "Jane";      // Valid
 ```
 ---
 
-## DAY 4 - 31 December 2026: Naming rules 
+## DAY 4 - 31 December 2026: Naming rules, Casting 
 
 ### 10. Naming rules
 
@@ -235,3 +235,29 @@ int a = 30; // bad: unclear
 double TOTAL_PRICE // bad: uppercase for a non-constant 
 ```
 
+### 11. Casting
+
+Type casting converts values from one data type to another 
+implicit (automatic) casting: happens automatically:
+
+```cpp
+int number = 23;
+double decimal = number; // automatically becomes 5.0
+
+int x = 84;
+double results = x / 2.0; // results is 3.4 (int/int discards decimal)
+```
+
+The type of variable on the left does not change the division.
+`double half == 7 / 2;` divides two `int` values first,gets `3` and then stores `3.0`
+
+Explicit (manual) casting: C-style and modern `static_cast`
+
+```cpp
+double price = 19.99;
+
+int a = (int) price;  //  C-style: becomes 19
+int b = static_cast<int>(price); // modern c++ preferred: becomes 19
+```
+> *Note*: Casting a `double` to `int` truncates (drops) the decimal part.
+> `static_cast<>()`  is preferred in modern C++ for clarity and compiler safety
