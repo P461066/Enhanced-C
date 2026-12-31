@@ -208,7 +208,7 @@ name = "Jane";      // Valid
 ```
 ---
 
-## DAY 4 - 31 December 2026: Naming rules, Casting 
+## DAY 4 - 31 December 2026: Naming rules, Casting, Convert numbers to strings,
 
 ### 10. Naming rules
 
@@ -261,3 +261,30 @@ int b = static_cast<int>(price); // modern c++ preferred: becomes 19
 ```
 > *Note*: Casting a `double` to `int` truncates (drops) the decimal part.
 > `static_cast<>()`  is preferred in modern C++ for clarity and compiler safety
+
+### 12. Converting numbers to strings 
+
+Convert number to strings using `std:to_string()` :
+```cpp 
+int number 789;
+string text = to_string(number); // becomes "789"
+```
+
+Converting doubles shows 6 decimal places by default:
+```cpp
+double n = 73.2;
+string text = to_string(n); // becomes "73.200000"
+```
+
+Convert string to integers using `stoi()`
+```cpp
+string numberText = "123";
+int number = stoi(numberText); // becomes 123
+```
+
+Convert string to double using `stod()`:
+```cpp
+string decimalText = "45.67";
+double decimal = stod(decimalText); // becomes 45.67
+```
+> Note: converting invalid string to numbers will throw an error.
