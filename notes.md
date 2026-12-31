@@ -206,3 +206,32 @@ name = "Jane";      // Valid
 // age = "Twenty";  // Error: cannot assign text to an int.
 // name = 26;       // Error: cannot assign a number to a string.
 ```
+---
+
+## DAY 4 - 31 December 2026: Naming rules 
+
+### 10. Naming rules
+
+C++ rules can 
+- Name can contain letters, digits and underscores
+- Name must begin with letter or underscore
+- Name are case-sensitive (`myVar` != `myvar`)
+- Name cannot be C++ keywords (e.g, `int`, `float`)
+
+Common naming conventions:
+- camelCase: variables and functions: `totalAmount`
+- PascalCase: class names: `MyClass`
+- snake_case: file names / other languages: `total_amount`
+- SCREAMING_SNAKE_CASE: constants and macros: `MAX_SIZE`
+- Be descriptive, avoid short or unclear names (prefer `numberOfStudents` over `n`)
+- Single-letter names only acceptable for simple counters(`i`, `j`, `k`)
+
+```cpp
+int age = 23; // good 
+double totalPrice = 150.99; // camelCase
+const int MAX_STUDENTS = 100; // SCREAMING_SNAKE_CASE
+
+int a = 30; // bad: unclear 
+double TOTAL_PRICE // bad: uppercase for a non-constant 
+```
+
