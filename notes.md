@@ -1,4 +1,4 @@
-<img width="3072" height="1856" alt="Screenshot From 2026-12-20 22-42-56" src="https://github.com/user-attachments/assets/e7c987b0-7517-4feb-b030-c2a6f2fb84ea" />
+
 # C++ Notes — My Learning Journey
 
 > **Started:** 28 December 2026  
