@@ -193,6 +193,22 @@ std::string second = "hello";
 // "Hello" and "hello" are different strings.
 ```
 
+`std::string::compare()` compares strings lexicographically (by character sequence). It returns a value less than `0` if the left string comes before the right, `0` if they are equal, and a value greater than `0` if it comes after. Do not rely on the exact nonzero return value.
+
+```cpp
+std::string left = "apple";
+std::string right = "banana";
+
+int result = left.compare(right);
+// result is less than 0 because "apple" comes before "banana".
+
+if (left.compare(right) == 0) {
+    // The strings are equal.
+}
+```
+
+For simple equality and ordering checks, comparison operators such as `==`, `!=`, `<`, and `>` are usually easier to read.
+
 ### 8. Boolean Types
 
 The `bool` type stores either `true` or `false`.
@@ -395,7 +411,36 @@ Modulo and `fmod()` may return a negative result depending on the dividend's sig
 
 The `%` operator works only with integer types.
 
-### 14. Assignment and Compound Assignment Operators
+### 14. Comparison Operators
+
+Comparison operators compare two values and produce a `bool` result (`true` or `false`).
+
+| Operator | Meaning | Example |
+|:---:|:---|:---|
+| `==` | Equal to | `a == b` |
+| `!=` | Not equal to | `a != b` |
+| `<` | Less than | `a < b` |
+| `>` | Greater than | `a > b` |
+| `<=` | Less than or equal to | `a <= b` |
+| `>=` | Greater than or equal to | `a >= b` |
+
+```cpp
+int age = 20;
+bool isAdult = (age >= 18); // true
+bool sameAge = (age == 20); // true
+```
+
+Use `==` to compare values for equality; a single `=` assigns a value. Strings can also be compared with these operators. `std::string` comparisons are lexicographical and case-sensitive.
+
+```cpp
+std::string first = "apple";
+std::string second = "banana";
+
+bool comesFirst = (first < second); // true
+bool sameText = (first == second);  // false
+```
+
+### 15. Assignment and Compound Assignment Operators
 
 A compound assignment operator performs an arithmetic operation and assigns the result back to the variable.
 
@@ -424,7 +469,7 @@ int total = 10;
 total = total + 5;
 ```
 
-### 15. Increment and Decrement Operators
+### 16. Increment and Decrement Operators
 
 `++` increases a variable by 1, and `--` decreases it by 1:
 
@@ -460,7 +505,7 @@ count++;
 --value;
 ```
 
-### 16. Operator Precedence and Parentheses
+### 17. Operator Precedence and Parentheses
 
 C++ evaluates expressions according to operator precedence. Parentheses make the intended order explicit.
 
