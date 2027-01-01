@@ -319,15 +319,15 @@ If a conversion cannot complete, `std::stoi()` or `std::stod()` throws an except
 
 ### 12. Arithmetic operators 
 
-Arithmetic Operators perform mathematical operations on values
+Arithmetic operators perform mathematical operations on values.
 
-```
-Operator  - Operation - Example
-+         - addition -  2 + 3 = 5
--         - subtraction - 3 - 2 = 1
-*         - Multiplication - 2 * 2 = 4
-/         - Division       -  4 / 2 = 2 
-```
+| **Operator** | **Operation** | **Example** | **Result** |
+|:------------:|:--------------|:------------|:----------:|
+| `+` | Addition | `2 + 3` | `5` |
+| `-` | Subtraction | `3 - 2` | `1` |
+| `*` | Multiplication | `2 * 2` | `4` |
+| `/` | Division | `4 / 2` | `2` |
+| `%` | Modulus (remainder) | `5 % 2` | `1` |
 
 Using arithmetic operators with integers 
 ```cpp 
