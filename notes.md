@@ -312,3 +312,33 @@ double decimal = std::stod(decimalText); // 45.67
 ```
 
 If a conversion cannot complete, `std::stoi()` or `std::stod()` throws an exception. A successful conversion of `"123abc"` may also stop before invalid trailing characters, so input should be validated when strict parsing is required.
+
+--- 
+
+## DAY 5 - 01 January 2027: Arithmetic operators 
+
+### 12. Arithmetic operators 
+
+Arithmetic Operators perform mathematical operations on values
+
+```
+Operator  - Operation - Example
++         - addition -  2 + 3 = 5
+-         - subtraction - 3 - 2 = 1
+*         - Multiplication - 2 * 2 = 4
+/         - Division       -  4 / 2 = 2 
+```
+
+Using arithmetic operators with integers 
+```cpp 
+int a = 3;
+int b = 5;
+int c = a + b; // c holds 8
+```
+
+Using arithmetic operators with decimal numbers (double)
+```cpp 
+double x = 3.3;
+double y = 4.1;
+double z = x + y; // z holds 7.4 
+```
