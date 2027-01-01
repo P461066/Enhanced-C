@@ -1,4 +1,3 @@
-
 # C++ Notes — My Learning Journey
 
 > **Started:** 28 December 2026  
@@ -27,7 +26,7 @@ int main() {
 }
 ```
 
-Using `using namespace std;` allows names such as `cout` to be used without the `std::` prefix. Qualifying names explicitly is more clear in larger programs.
+Using `using namespace std;` allows names such as `cout` to be used without the `std::` prefix. Qualifying names explicitly is clearer in larger programs.
 
 ```cpp
 #include <iostream>
@@ -39,11 +38,42 @@ int main() {
 }
 ```
 
+### 2. Console Input with `cin`
+
+Use `std::cin` and `>>` to read a value from the keyboard. Include `#include <iostream>`.
+
+```cpp
+#include <iostream>
+
+int main() {
+    int age = 0;
+
+    std::cout << "Enter your age: ";
+    std::cin >> age;
+
+    std::cout << "You are " << age << " years old.\n";
+}
+```
+
+Use `std::getline()` to read a complete line, including spaces:
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string name;
+
+    std::cout << "Enter your name: ";
+    std::getline(std::cin, name);
+}
+```
+
 ---
 
 ## DAY 2 — 29 December 2026: Numeric Variables and Constants
 
-### 2. Integer and Floating-Point Types
+### 3. Integer and Floating-Point Types
 
 An `int` stores a whole number.
 
@@ -52,10 +82,10 @@ int age = 30;
 int temperature = -5;
 ```
 
-Multiple variables of the same type can be declared together.
+Multiple variables of the same type can be declared together:
 
 ```cpp
-int a, b, c;
+int a = 1, b = 2, c = 3;
 ```
 
 C++ provides several initialization styles:
@@ -75,7 +105,7 @@ double pi = 3.141592653589793;
 
 The `f` suffix makes `99.99` a `float` literal. Without the suffix, a decimal literal has type `double`.
 
-To control decimal precision when printing, include `<iomanip>`:
+To control printed decimal precision, include `<iomanip>`:
 
 ```cpp
 #include <iomanip>
@@ -90,7 +120,7 @@ int main() {
 }
 ```
 
-### 3. Type Deduction with `auto`
+### 4. Type Deduction with `auto`
 
 The `auto` keyword instructs the compiler to deduce a variable's type from its initializer.
 
@@ -100,9 +130,9 @@ auto price = 9.99;     // double
 auto temperature = -5; // int
 ```
 
-Once the compiler deduces the type, the variable has a fixed type.
+Once deduced, the variable has a fixed type.
 
-### 4. Constants
+### 5. Constants
 
 A `const` variable cannot be changed after initialization. Constants are conventionally named using uppercase letters and underscores.
 
@@ -113,11 +143,17 @@ const double PI = 3.141592653589793;
 // MAX_VALUE = 200; // Error: a const variable cannot be modified.
 ```
 
+Use `constexpr` when a value can be known at compile time:
+
+```cpp
+constexpr int DAYS_PER_WEEK = 7;
+```
+
 ---
 
 ## DAY 3 — 30 December 2026: Text, Boolean, and Fixed-Type Variables
 
-### 5. Character Types
+### 6. Character Types
 
 The `char` type stores a single character. Character literals use single quotation marks.
 
@@ -129,7 +165,7 @@ char symbol = '@';
 
 Character values are case-sensitive.
 
-### 6. String Types
+### 7. String Types
 
 The `std::string` type stores a sequence of characters. Include the `<string>` header before using it.
 
@@ -157,7 +193,7 @@ std::string second = "hello";
 // "Hello" and "hello" are different strings.
 ```
 
-### 7. Boolean Types
+### 8. Boolean Types
 
 The `bool` type stores either `true` or `false`.
 
@@ -190,7 +226,7 @@ int main() {
 }
 ```
 
-### 8. Fixed Types and Variable Reassignment
+### 9. Fixed Types and Variable Reassignment
 
 C++ variables have fixed types. Valid reassignment must match the variable's declared type:
 
@@ -211,7 +247,7 @@ name = "Jane";     // Valid: another string
 
 ## DAY 4 — 31 December 2026: Identifier Naming, Casting, and Conversions
 
-### 9. Identifier Naming Rules
+### 10. Identifier Naming Rules
 
 An identifier can contain letters, digits, and underscores.
 
@@ -223,10 +259,8 @@ Common naming conventions include:
 
 - `camelCase` for variables and functions: `totalAmount`
 - `PascalCase` for class names: `MyClass`
-- `snake_case` for file names or in codebases that use it: `total_amount`
+- `snake_case` for file names or codebases that use it: `total_amount`
 - `SCREAMING_SNAKE_CASE` for constants and macros: `MAX_SIZE`
-
-Use descriptive names and reserve short names for simple loop counters.
 
 ```cpp
 int age = 23;
@@ -237,44 +271,33 @@ int a = 30;                  // Valid, but unclear outside a small loop
 double total_price = 10.5;   // Valid; the style depends on project conventions
 ```
 
-### 10. Implicit and Explicit Casting
+### 11. Implicit and Explicit Casting
 
 Casting converts a value from one data type to another.
 
 #### Implicit Casting
 
-An implicit conversion happens automatically when C++ can safely apply the conversion.
+An implicit conversion happens automatically when C++ can perform the conversion.
 
 ```cpp
 int number = 23;
 double decimal = number; // 23 is converted to 23.0
 ```
 
-Arithmetic follows the types involved. In the following example, `84` and `2` are integers, so `/` performs integer division before the result is assigned:
-
-```cpp
-int x = 84;
-int integerResult = x / 2; // 42
-
-double decimalResult = x / 2.0; // 42.0
-```
-
-To avoid accidental integer division, ensure that at least one operand is floating-point.
-
 #### Explicit Casting
 
-Explicit casting makes a conversion intentional. Modern C++ prefers `static_cast` over C-style casts.
+Modern C++ prefers `static_cast` over C-style casts.
 
 ```cpp
 double price = 19.99;
 
-int a = (int)price;             // C-style cast: 19
+int a = (int)price;              // C-style cast: 19
 int b = static_cast<int>(price); // Modern C++: 19
 ```
 
 Casting a decimal value to an integer truncates the decimal portion.
 
-### 11. Converting Numbers and Strings
+### 12. Converting Numbers and Strings
 
 Use `std::to_string()` to convert a numeric value to a `std::string`. Include `<string>`.
 
@@ -312,78 +335,143 @@ std::string decimalText = "45.67";
 double decimal = std::stod(decimalText); // 45.67
 ```
 
-If a conversion cannot complete, `std::stoi()` or `std::stod()` throws an exception. A successful conversion of `"123abc"` may also stop before invalid trailing characters, so input should be validated when strict parsing is required.
+Conversion failures throw an exception. Strict input validation may also be needed because `stoi()` can accept an input such as `"123abc"` and stop at the unconverted text.
 
---- 
+---
 
-## DAY 5 - 01 January 2027: Arithmetic operators, Increment and decrement operators 
+## DAY 5 — 1 January 2027: Operators and Arithmetic Shortcuts
 
-### 12. Arithmetic operators 
+### 13. Arithmetic Operators
 
 Arithmetic operators perform mathematical operations on values.
 
-| **Operator** | **Operation** | **Example** | **Result** |
-|:------------:|:--------------|:------------|:----------:|
+| Operator | Operation | Example | Result |
+|:---:|:---|:---|:---:|
 | `+` | Addition | `2 + 3` | `5` |
 | `-` | Subtraction | `3 - 2` | `1` |
 | `*` | Multiplication | `2 * 2` | `4` |
 | `/` | Division | `4 / 2` | `2` |
-| `%` | Modulus (remainder) | `5 % 2` | `1` |
+| `%` | Modulus (integer remainder) | `5 % 2` | `1` |
 
-Using arithmetic operators with integers 
-```cpp 
+```cpp
 int a = 3;
 int b = 5;
-int c = a + b; // c holds 8
-```
+int c = a + b; // 8
 
-Using arithmetic operators with decimal numbers (double)
-```cpp 
 double x = 3.3;
 double y = 4.1;
-double z = x + y; // z holds 7.4 
+double z = x + y;
 ```
-The modulo operator `%` gives the remainder of a division 
 
-`result = dividend % divisor;`
-Example:    
-`result = 10 % 3; // result is 1`
-Common use case. Checking if a number is even or odd:
-- Even numbers: `number % 2 == 0`
-- Odd numbers: `number % 2 != 0` (`-3 % 1` is `-1`, not `1`)
+Integer division discards the decimal portion:
 
-For floating-point numbers, use `fmod()` from `<cmath>`:
+```cpp
+int result = 7 / 2;       // 3, not 3.5
+double value = 7.0 / 2.0; // 3.5
+```
+
+The modulo operator gives the remainder from integer division:
+
+```cpp
+int remainder = 10 % 3; // 1
+
+bool isEven = (number % 2 == 0);
+bool isOdd = (number % 2 != 0);
+```
+
+For floating-point remainders, use `std::fmod()` from `<cmath>`:
+
 ```cpp
 #include <cmath>
 
-double result = fmod(5.2, 2.0); // result is 1.2
-double result2 = fmod(7.8, 3.5); // result2 is 0.8
-```
-> When the divisor is larger that the dividend,the result equals the the dividend
-> This applies to both `%` and `fmod()`.
-
-### 13. Increment and decrement operators 
-
-Increment and decrement operators are used to to increase or decrease the value of a variable by 1.
-
-The increment operator `++` increases the variable by 1:
-```cpp 
-int count = 10;
-count++; // the count i now 11
+double remainder = std::fmod(5.2, 2.0); // 1.2
 ```
 
-The decrement operator `--` decreases a variable by 1.
+Modulo and `fmod()` may return a negative result depending on the dividend's sign:
+
 ```cpp
-int value = 4;
-value--; // value is now 3
+-7 % 3; // -1
 ```
 
-The `++` and `--` operators are special shortcuts that ONLY work for adding or subtracting 1. There is no `**` or similar operator for multiplication.
-For regular arithmetic operations (like multiplication, division, or adding/subtracting by amounts other than 1), You can use the assignment pattern
+The `%` operator works only with integer types.
 
-```cpp 
+### 14. Assignment and Compound Assignment Operators
+
+A compound assignment operator performs an arithmetic operation and assigns the result back to the variable.
+
+| Full form | Shortcut | Effect |
+|:---|:---|:---|
+| `x = x + y` | `x += y` | Add `y` to `x` |
+| `x = x - y` | `x -= y` | Subtract `y` from `x` |
+| `x = x * y` | `x *= y` | Multiply `x` by `y` |
+| `x = x / y` | `x /= y` | Divide `x` by `y` |
+| `x = x % y` | `x %= y` | Replace `x` with the remainder |
+
+```cpp
 int count = 5;
-count = count + 2; // Add 2: count is now 7
-count = count * 2; // Multiply by 2: count is now 14
-count = count - 4; // Subtract 4: count is now 10
+
+count += 2; // 7
+count -= 4; // 3
+count *= 3; // 9
+count /= 3; // 3
+count %= 2; // 1
+```
+
+The assignment operator `=` copies or calculates a value and assigns it to the variable:
+
+```cpp
+int total = 10;
+total = total + 5;
+```
+
+### 15. Increment and Decrement Operators
+
+`++` increases a variable by 1, and `--` decreases it by 1:
+
+```cpp
+int count = 10;
+count++; // 11
+
+int value = 4;
+value--; // 3
+```
+
+Both operators can be written before or after the variable:
+
+| Form | When the value changes | Example |
+|:---|:---|:---|
+| Prefix: `++x` | Value changes before use | `y = ++x` |
+| Postfix: `x++` | Value is used before it changes | `y = x++` |
+| Prefix: `--x` | Value changes before use | `y = --x` |
+| Postfix: `x--` | Value is used before it changes | `y = x--` |
+
+```cpp
+int x = 5;
+int prefix = ++x; // x becomes 6; prefix is 6
+
+int y = 5;
+int postfix = y++; // postfix is 5; y becomes 6
+```
+
+Use prefix or postfix carefully in expressions. For clarity, write standalone increments on their own line:
+
+```cpp
+count++;
+--value;
+```
+
+### 16. Operator Precedence and Parentheses
+
+C++ evaluates expressions according to operator precedence. Parentheses make the intended order explicit.
+
+```cpp
+int a = 5 + 3 * 2;       // 11: multiplication occurs first
+int b = (5 + 3) * 2;     // 16: parentheses occur first
+int c = 20 / 5 * 2;      // 8: division and multiplication are left-associative
+```
+
+Use parentheses to improve readability, even when they are not required:
+
+```cpp
+bool inRange = ((score >= 50) && (score <= 100));
 ```
