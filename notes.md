@@ -1,3 +1,4 @@
+<img width="3072" height="1856" alt="Screenshot From 2026-12-20 22-42-56" src="https://github.com/user-attachments/assets/e7c987b0-7517-4feb-b030-c2a6f2fb84ea" />
 # C++ Notes — My Learning Journey
 
 > **Started:** 28 December 2026  
@@ -315,7 +316,7 @@ If a conversion cannot complete, `std::stoi()` or `std::stod()` throws an except
 
 --- 
 
-## DAY 5 - 01 January 2027: Arithmetic operators 
+## DAY 5 - 01 January 2027: Arithmetic operators, Increment and decrement operators 
 
 ### 12. Arithmetic operators 
 
@@ -341,4 +342,48 @@ Using arithmetic operators with decimal numbers (double)
 double x = 3.3;
 double y = 4.1;
 double z = x + y; // z holds 7.4 
+```
+The modulo operator `%` gives the remainder of a division 
+
+`result = dividend % divisor;`
+Example:    
+`result = 10 % 3; // result is 1`
+Common use case. Checking if a number is even or odd:
+- Even numbers: `number % 2 == 0`
+- Odd numbers: `number % 2 != 0` (`-3 % 1` is `-1`, not `1`)
+
+For floating-point numbers, use `fmod()` from `<cmath>`:
+```cpp
+#include <cmath>
+
+double result = fmod(5.2, 2.0); // result is 1.2
+double result2 = fmod(7.8, 3.5); // result2 is 0.8
+```
+> When the divisor is larger that the dividend,the result equals the the dividend
+> This applies to both `%` and `fmod()`.
+
+### 13. Increment and decrement operators 
+
+Increment and decrement operators are used to to increase or decrease the value of a variable by 1.
+
+The increment operator `++` increases the variable by 1:
+```cpp 
+int count = 10;
+count++; // the count i now 11
+```
+
+The decrement operator `--` decreases a variable by 1.
+```cpp
+int value = 4;
+value--; // value is now 3
+```
+
+The `++` and `--` operators are special shortcuts that ONLY work for adding or subtracting 1. There is no `**` or similar operator for multiplication.
+For regular arithmetic operations (like multiplication, division, or adding/subtracting by amounts other than 1), You can use the assignment pattern
+
+```cpp 
+int count = 5;
+count = count + 2; // Add 2: count is now 7
+count = count * 2; // Multiply by 2: count is now 14
+count = count - 4; // Subtract 4: count is now 10
 ```
